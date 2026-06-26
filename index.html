@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Mermaid Dive</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage">
+    <div id="wrap">
+      <canvas id="game" width="420" height="640"></canvas>
+      <div id="hud">
+        <div class="score" id="score">0</div>
+        <div class="level" id="level">LEVEL 1</div>
+        <button class="mute" id="mute" title="Mute">🔊</button>
+
+        <!-- Start screen -->
+        <div class="panel" id="startPanel">
+          <div class="title">MERMAID<br>DIVE</div>
+          <button class="btn" id="playBtn">PLAY</button>
+          <div class="hint">Click / Tap / Space to swim</div>
+        </div>
+
+        <!-- Game over screen -->
+        <div class="panel hidden" id="overPanel">
+          <div class="title" style="font-size:46px">GAME OVER</div>
+          <div class="card">
+            <div class="stats">
+              <div class="stat">
+                <div class="label">Score</div>
+                <div class="value" id="finalScore">0</div>
+              </div>
+              <div class="stat">
+                <div class="label">Best</div>
+                <div class="value" id="bestScore">0</div>
+              </div>
+            </div>
+            <div class="medal" id="medal"></div>
+          </div>
+          <button class="btn" id="retryBtn">RETRY</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

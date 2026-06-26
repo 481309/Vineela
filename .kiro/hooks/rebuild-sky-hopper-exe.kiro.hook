@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Rebuild Sky Hopper EXE",
+  "description": "Rebuilds the self-contained SkyHopper.exe via build-exe.bat whenever the game files or Java server are edited.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "game.js",
+      "index.html",
+      "style.css",
+      "Server.java"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "build-exe.bat",
+    "timeout": 300
+  }
+}

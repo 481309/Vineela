@@ -1,0 +1,8 @@
+# Build artifacts (regenerable; distributed via GitHub Releases, not the repo)
+/build/
+/dist/
+/dist-installer/
+
+# OS / editor noise
+Thumbs.db
+*.log

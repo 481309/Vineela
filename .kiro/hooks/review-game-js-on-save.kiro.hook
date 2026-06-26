@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Review game.js on Save",
+  "description": "When game.js is saved, reviews the changes for syntax errors, runtime bugs, and consistency with the Sky Hopper requirements spec.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "game.js"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "The game.js file was just saved. Review the changed JavaScript for syntax errors, runtime bugs, and consistency with the Sky Hopper requirements spec at .kiro/specs/sky-hopper/requirements.md (physics constants, game states, collision rules, scoring). Report any issues you find concisely, and fix clear bugs."
+  }
+}

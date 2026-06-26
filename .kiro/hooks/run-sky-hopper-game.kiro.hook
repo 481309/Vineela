@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run Sky Hopper Game",
+  "description": "Manually launches the Sky Hopper game by starting the Java dev server, which serves the game and opens the browser.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "java Server.java",
+    "timeout": 0
+  }
+}

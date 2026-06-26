@@ -1,0 +1,153 @@
+:root {
+  --accent: #ffd33d;
+  --accent-2: #ff8c42;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0b1021;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(1200px 600px at 50% -10%, #1b3a6b 0%, #0b1021 70%);
+}
+#wrap {
+  position: relative;
+  box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06);
+  border-radius: 18px;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  border-radius: 18px;
+  touch-action: none;
+  cursor: pointer;
+}
+
+/* ---------- HUD ---------- */
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.score {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 64px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow:
+    -3px -3px 0 #2b2b2b, 3px -3px 0 #2b2b2b,
+    -3px 3px 0 #2b2b2b, 3px 3px 0 #2b2b2b,
+    0 8px 14px rgba(0,0,0,.45);
+  letter-spacing: 2px;
+  transition: transform .08s ease;
+}
+.score.pop { transform: translateX(-50%) scale(1.25); }
+
+.level {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #fff;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.32);
+  border: 1px solid rgba(255,255,255,.18);
+  text-shadow: 0 2px 4px rgba(0,0,0,.5);
+  transition: transform .12s ease, background .2s ease;
+}
+.level.bump { transform: translateX(-50%) scale(1.35); background: rgba(255,140,66,.55); }
+
+/* ---------- Overlays ---------- */
+.panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  pointer-events: auto;
+  background: rgba(8, 12, 28, .35);
+  backdrop-filter: blur(2px);
+  transition: opacity .35s ease;
+}
+.panel.hidden { opacity: 0; pointer-events: none; }
+
+.title {
+  font-size: 58px;
+  font-weight: 900;
+  color: var(--accent);
+  text-shadow: -3px -3px 0 #c0392b, 3px -3px 0 #c0392b,
+    -3px 3px 0 #c0392b, 3px 3px 0 #c0392b, 0 12px 24px rgba(0,0,0,.5);
+  letter-spacing: 1px;
+  animation: floaty 2.6s ease-in-out infinite;
+}
+@keyframes floaty {
+  0%,100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-12px) rotate(1.5deg); }
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 18px;
+  padding: 22px 30px;
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(0,0,0,.4);
+  min-width: 230px;
+}
+.stats { display: flex; gap: 26px; justify-content: center; }
+.stat .label { font-size: 13px; letter-spacing: 2px; opacity: .7; text-transform: uppercase; }
+.stat .value { font-size: 40px; font-weight: 800; }
+.medal { font-size: 13px; margin-top: 10px; font-weight: 700; letter-spacing: 1px; }
+
+.btn {
+  pointer-events: auto;
+  border: none;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: #3a2a00;
+  padding: 14px 38px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  box-shadow: 0 10px 0 #b35e00, 0 14px 26px rgba(0,0,0,.4);
+  transition: transform .07s ease, box-shadow .07s ease;
+}
+.btn:active { transform: translateY(6px); box-shadow: 0 4px 0 #b35e00, 0 8px 14px rgba(0,0,0,.4); }
+.hint {
+  color: rgba(255,255,255,.85);
+  font-size: 15px;
+  letter-spacing: .5px;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:.5} 50%{opacity:1} }
+
+.mute {
+  position: absolute; top: 14px; right: 14px;
+  pointer-events: auto; cursor: pointer;
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(0,0,0,.3); color:#fff; font-size: 20px;
+  display:flex; align-items:center; justify-content:center;
+  transition: background .2s;
+}
+.mute:hover { background: rgba(0,0,0,.5); }
